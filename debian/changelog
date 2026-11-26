@@ -1,3 +1,11 @@
+solarman-bridge (2.0.1) stable; urgency=medium
+
+  * deye_sg04lp3: battery current is the sum of both battery inputs
+    (registers 591 and 594); with a battery on the second input the page
+    showed the first one only.
+
+ -- Alexey Volokitin <elenaluk89@gmail.com>  Sun, 22 Nov 2026 23:10:00 +0200
+
 solarman-bridge (2.0.0) stable; urgency=medium
 
   * Settings tab: the inverter's own settings, shown and changed from the

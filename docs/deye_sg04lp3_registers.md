@@ -61,8 +61,9 @@ As the inverter sees the battery.
 | 586 | 0x024A | Battery temperature | 0.1 °C | R | raw − 1000 (verified) |
 | 587 | 0x024B | Battery voltage | 0.01 V | R | verified |
 | 588 | 0x024C | Battery SOC | % | R | verified |
-| 590 | 0x024E | Battery power | W, signed | R | + discharge / − charge (verified) |
-| 591 | 0x024F | Battery current | 0.01 A, signed | R | verified |
+| 590 | 0x024E | Battery power | W, signed | R | + discharge / − charge, both inputs together (verified) |
+| 591 | 0x024F | Battery current, input 1 | 0.01 A, signed | R | verified |
+| 594 | 0x0252 | Battery current, input 2 | 0.01 A, signed | R | 0 while the input is unused; verified 2026-11-22: 591 + 594 matches 590 / 587 |
 
 ## Grid
 

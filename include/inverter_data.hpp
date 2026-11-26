@@ -55,7 +55,7 @@ struct InverterSample {
 
     // Battery (+ discharge / − charge, the inverter's sign convention)
     int32_t  batt_voltage_mv = 0;
-    int32_t  batt_current_ma = 0;
+    int32_t  batt_current_ma = 0;   // all battery inputs together
     int32_t  batt_power_w    = 0;
     int32_t  batt_soc_pct    = 0;
     int32_t  batt_temp_dc    = 0;

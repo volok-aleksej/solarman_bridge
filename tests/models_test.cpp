@@ -429,3 +429,15 @@ TEST(DeyeSg04lp3, TouPowerLimitComesFromTheRatedPowerRegisters) {
     const SettingDef& soc = *deye().find_setting("tou_soc").def;   // fixed limits
     EXPECT_EQ(settings::limits(soc, b).second, 100);
 }
+
+// Two batteries on the two battery inputs, as read on 2026-11-22 while
+// charging: the page shows their sum, which is what the power agrees with.
+TEST(DeyeSg04lp3, BatteryCurrentIsBothInputs) {
+    RegisterBank b = zero_bank();
+    b.put(587, {5356});
+    b.put(590, {0xE20F, 0xDE77});      // −7665 W, input 1: −85.85 A
+    b.put(594, {0xE993});              // input 2: −57.41 A
+    const auto s = decode_sample(b);
+    EXPECT_EQ(s.batt_power_w, -7665);
+    EXPECT_EQ(s.batt_current_ma, -143260);
+}

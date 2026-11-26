@@ -90,7 +90,9 @@ bool decode_power(const RegisterBank& b, InverterReadings& out) {
     s.batt_voltage_mv = b.u16(587) * 10;
     s.batt_soc_pct    = b.u16(588);
     s.batt_power_w    = b.s16(590);
-    s.batt_current_ma = b.s16(591) * 10;
+    // The inverter has two battery inputs and measures each one; 594 stays 0
+    // while the second input is unused.
+    s.batt_current_ma = (b.s16(591) + b.s16(594)) * 10;
 
     for (int p = 0; p < kPhases; ++p) {
         s.grid_voltage_mv[p] = b.u16(598 + p) * 100;
